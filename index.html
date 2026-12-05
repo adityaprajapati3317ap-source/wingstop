@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Dairy Queen - $100 Reward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "EB Garamond", Georgia, serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #343434;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .notification-banner {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      z-index: 100;
+      animation: slideDown 0.5s ease;
+      white-space: nowrap;
+    }
+
+    .notification-icon {
+      font-size: 16px;
+    }
+
+    .notification-name {
+      font-weight: 600;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.04);
+      text-align: center;
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+
+    .card-header {
+      margin-bottom: 16px;
+    }
+
+    .brand-name {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #111;
+      margin: 0;
+    }
+
+    .reward-amount {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin: 20px 0 8px;
+      animation: amountPulse 2.5s ease infinite;
+    }
+
+    .reward-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #343434;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .instructions {
+      margin: 28px 0 24px;
+      padding: 22px;
+      background: rgba(52,52,52,0.03);
+      border-radius: 4px;
+      border: 1px solid rgba(52,52,52,0.08);
+      text-align: left;
+    }
+
+    .instruction-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 0;
+      font-size: 14px;
+      color: #343434;
+      line-height: 1.5;
+    }
+
+    .step-number {
+      background: #343434;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(52,52,52,0.25);
+    }
+
+    .step-text {
+      font-weight: 500;
+      padding-top: 2px;
+    }
+
+    .cta-button {
+      background: #343434;
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      width: 100%;
+      cursor: pointer;
+      margin: 20px 0 0;
+      display: block;
+      box-shadow: 0 12px 32px rgba(52,52,52,0.3), 0 4px 12px rgba(52,52,52,0.2);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      font-family: "EB Garamond", Georgia, serif;
+    }
+
+    .cta-button:hover {
+      background: #1a1a1a;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(52,52,52,0.4), 0 6px 16px rgba(52,52,52,0.3);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    @keyframes slideDown {
+      0% { transform: translate(-50%, -100%); opacity: 0; }
+      100% { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes amountPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @media screen and (max-width: 768px) {
+      .card {
+        padding: 28px 24px;
+        animation: none;
+      }
+      .reward-amount {
+        font-size: 48px;
+      }
+      .brand-name {
+        font-size: 26px;
+        letter-spacing: 4px;
+      }
+      .instructions {
+        padding: 20px;
+        margin: 24px 0 20px;
+      }
+      .main-container {
+        padding: 10px;
+      }
+      .instruction-step {
+        padding: 8px 0;
+        font-size: 13px;
+      }
+      .cta-button {
+        margin: 20px 0 0;
+        padding: 15px 24px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .reward-amount {
+        font-size: 44px;
+        margin: 16px 0 8px;
+      }
+      .reward-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+      .brand-name {
+        font-size: 22px;
+        letter-spacing: 3px;
+      }
+      .cta-button {
+        padding: 15px 20px;
+        font-size: 12px;
+      }
+      .card {
+        padding: 24px 20px;
+      }
+      .instructions {
+        padding: 18px;
+        margin: 20px 0 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notification-banner">
+    <span class="notification-icon">✨</span>
+    <div class="notification-text">
+      <span class="notification-name">Morgan B.</span> claimed $100!
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="brand-name">Dairy Queen</h1>
+      </div>
+
+      <div style="text-align: center;">
+        <div class="reward-amount">$100</div>
+        <div class="reward-label">EXCLUSIVE OFFER</div>
+      </div>
+
+      <div class="instructions">
+        <div class="instruction-step">
+          <span class="step-number">1</span>
+          <span class="step-text">Click The Button Below</span>
+        </div>
+        <div class="instruction-step">
+          <span class="step-number">2</span>
+          <span class="step-text">Enter Your Basic Info</span>
+        </div>
+        <div class="instruction-step">
+          <span class="step-number">3</span>
+          <span class="step-text">Complete Required Offers</span>
+        </div>
+        <div class="instruction-step">
+          <span class="step-number">4</span>
+          <span class="step-text">Claim Your Reward</span>
+        </div>
+      </div>
+
+      <a href="https://linkthem.net/?offer_id=4408&aff_id=145283" target="_blank" rel="noopener noreferrer" class="cta-button">
+        CLAIM YOUR REWARD →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Simple rotating notification
+    const names = ["Morgan B.", "Jessica L.", "Sarah K.", "Emily R.", "Olivia M.", "Ava T.", "Mia S."];
+    const banner = document.querySelector(".notification-banner");
+    const nameEl = document.querySelector(".notification-name");
+
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % names.length;
+      nameEl.textContent = names[i];
+      banner.style.animation = "none";
+      banner.offsetHeight; // trigger reflow
+      banner.style.animation = "slideDown 0.5s ease";
+    }, 4500);
+  </script>
+</body>
+</html>
