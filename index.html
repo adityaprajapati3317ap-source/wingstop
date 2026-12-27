@@ -1,300 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Dairy Queen - $100 Reward</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Wingstop $500 Gift Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background: linear-gradient(180deg, #0b1a12 0%, #1a0a0a 40%, #0d1f14 100%);
+  color:#111;
+  font-family:"Inter",sans-serif;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
 
-    body {
-      font-family: "EB Garamond", Georgia, serif;
-      background: #f5f5f5;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #343434;
-      -webkit-font-smoothing: antialiased;
-    }
+/* Subtle snowflake pattern overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.35), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.25), transparent),
+    radial-gradient(1.5px 1.5px at 90px 40px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1.5px 1.5px at 160px 30px, rgba(255,255,255,0.28), transparent),
+    radial-gradient(2px 2px at 200px 60px, rgba(255,255,255,0.22), transparent),
+    radial-gradient(1.5px 1.5px at 250px 20px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 300px 90px, rgba(255,255,255,0.18), transparent);
+  background-size: 320px 120px;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.7;
+}
 
-    .notification-banner {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #fff;
-      border-radius: 999px;
-      padding: 10px 22px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      z-index: 100;
-      animation: slideDown 0.5s ease;
-      white-space: nowrap;
-    }
+/* TOP BAR */
+.topbar{
+  background: linear-gradient(90deg, #8B0000 0%, #006938 100%);
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+  z-index:2;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+.topbar-brand{font-size:17px;font-weight:900;color:#fff;letter-spacing:0.2px;}
+.topbar-survey{font-size:17px;font-weight:400;color:rgba(255,255,255,0.9);}
 
-    .notification-icon {
-      font-size: 16px;
-    }
+/* HERO */
+.hero{
+  padding:28px 20px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:transparent;
+  position:relative;
+  z-index:2;
+}
+.gift-card-img{
+  width:100%;
+  max-width:200px;
+  border-radius:16px;
+  box-shadow:0 12px 32px rgba(139,0,0,0.45), 0 0 0 3px rgba(255,215,0,0.25);
+  display:block;
+  margin-bottom:20px;
+  border:2px solid rgba(255,215,0,0.4);
+}
+.hero-title{
+  font-size:28px;
+  font-weight:900;
+  color:#fff;
+  text-align:center;
+  line-height:1.25;
+  margin-bottom:12px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+.hero-title span{color:#ffd700;}
+.hero-sub{
+  font-size:14px;
+  color:rgba(255,255,255,0.85);
+  text-align:center;
+  line-height:1.7;
+  margin-bottom:26px;
+  max-width:340px;
+}
+.start-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  max-width:380px;
+  background: linear-gradient(135deg, #c41e3a 0%, #8B0000 50%, #006938 100%);
+  color:#fff;
+  font-family:"Inter",sans-serif;
+  font-size:17px;
+  font-weight:700;
+  padding:18px 24px;
+  border-radius:50px;
+  text-decoration:none;
+  box-shadow:0 8px 28px rgba(196,30,58,0.5), 0 0 0 2px rgba(255,215,0,0.3);
+  transition:transform 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;
+  overflow:hidden;
+}
+.start-btn::after{
+  content:"";
+  position:absolute;
+  top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+  animation:sweep 2.5s ease-in-out infinite;
+}
+@keyframes sweep{0%{left:-100%}60%,100%{left:130%}}
+.start-btn:active{transform:scale(0.97)}
 
-    .notification-name {
-      font-weight: 600;
-    }
+/* STEPS SECTION */
+.steps-section{
+  padding:18px 20px 20px;
+  background:transparent;
+  position:relative;
+  z-index:2;
+}
+.section-title{
+  font-size:18px;
+  font-weight:900;
+  color:#fff;
+  text-align:center;
+  margin-bottom:14px;
+  text-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+.step-card{
+  background:rgba(255,255,255,0.95);
+  border:1.5px solid rgba(255,215,0,0.25);
+  border-radius:13px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:9px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.25);
+}
+.step-icon{
+  width:38px;height:38px;min-width:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#c41e3a,#006938);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  color:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.step-title{font-size:14px;font-weight:700;color:#111;margin-bottom:2px;}
+.step-desc{font-size:12px;color:#555;line-height:1.4;}
 
-    .main-container {
-      width: 100%;
-      max-width: 440px;
-      padding: 20px;
-    }
+/* COMMUNITY */
+.community-section{
+  padding:10px 20px 20px;
+  background:transparent;
+  position:relative;
+  z-index:2;
+}
+.community-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.community-title{font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.4);}
+.comment-count{font-size:13px;color:rgba(255,255,255,0.7);}
+.comments-scroll{max-height:340px;overflow-y:auto;padding-right:4px;}
+.comment{
+  display:flex;
+  gap:10px;
+  margin-bottom:12px;
+  animation:fadeIn 0.4s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.avatar{
+  width:36px;height:36px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,215,0,0.4);
+  flex-shrink:0;
+}
+.team-avatar{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:#006938;
+  color:#fff;
+  font-weight:800;
+  font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  border:2px solid rgba(255,215,0,0.4);
+}
+.comment-body{
+  background:rgba(255,255,255,0.95);
+  border-radius:12px;
+  padding:10px 12px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.2);
+  border:1px solid rgba(255,215,0,0.15);
+}
+.team-reply .comment-body{background:rgba(0,105,56,0.12);border-color:rgba(0,105,56,0.25);}
+.comment-name{font-size:13px;font-weight:700;color:#111;margin-bottom:3px;}
+.comment-text{font-size:13px;color:#333;line-height:1.45;margin-bottom:6px;}
+.comment-meta{font-size:11px;color:#888;display:flex;gap:10px;align-items:center;}
+.meta-like,.meta-thumb{cursor:pointer;}
 
-    .card {
-      background: #fff;
-      border-radius: 8px;
-      padding: 40px 36px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.04);
-      text-align: center;
-      animation: cardFloat 6s ease-in-out infinite;
-    }
+/* FAQ */
+.faq-section{
+  padding:10px 20px 30px;
+  background:transparent;
+  position:relative;
+  z-index:2;
+}
+.faq-title{
+  font-size:18px;
+  font-weight:900;
+  color:#fff;
+  text-align:center;
+  margin-bottom:14px;
+  text-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+.faq-item{
+  background:rgba(255,255,255,0.95);
+  border-radius:12px;
+  margin-bottom:8px;
+  overflow:hidden;
+  box-shadow:0 3px 12px rgba(0,0,0,0.2);
+  border:1px solid rgba(255,215,0,0.15);
+}
+.faq-q{
+  padding:14px 16px;
+  font-size:14px;
+  font-weight:600;
+  color:#111;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  user-select:none;
+}
+.faq-q::after{content:"▾";font-size:12px;color:#666;transition:transform 0.2s;}
+.faq-item.open .faq-q::after{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.3s ease, padding 0.3s ease;
+  font-size:13px;
+  color:#555;
+  line-height:1.55;
+  padding:0 16px;
+}
+.faq-item.open .faq-a{max-height:120px;padding:0 16px 14px;}
 
-    .card-header {
-      margin-bottom: 16px;
-    }
+/* FOOTER NOTE */
+.footer-note{
+  text-align:center;
+  font-size:11px;
+  color:rgba(255,255,255,0.55);
+  padding:0 20px 40px;
+  line-height:1.5;
+  position:relative;
+  z-index:2;
+}
 
-    .brand-name {
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      color: #111;
-      margin: 0;
-    }
-
-    .reward-amount {
-      font-size: 64px;
-      font-weight: 700;
-      letter-spacing: -2px;
-      margin: 20px 0 8px;
-      animation: amountPulse 2.5s ease infinite;
-    }
-
-    .reward-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #343434;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      opacity: 0.75;
-    }
-
-    .instructions {
-      margin: 28px 0 24px;
-      padding: 22px;
-      background: rgba(52,52,52,0.03);
-      border-radius: 4px;
-      border: 1px solid rgba(52,52,52,0.08);
-      text-align: left;
-    }
-
-    .instruction-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 9px 0;
-      font-size: 14px;
-      color: #343434;
-      line-height: 1.5;
-    }
-
-    .step-number {
-      background: #343434;
-      color: #fff;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(52,52,52,0.25);
-    }
-
-    .step-text {
-      font-weight: 500;
-      padding-top: 2px;
-    }
-
-    .cta-button {
-      background: #343434;
-      color: #fff;
-      border: none;
-      padding: 16px 28px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 13px;
-      width: 100%;
-      cursor: pointer;
-      margin: 20px 0 0;
-      display: block;
-      box-shadow: 0 12px 32px rgba(52,52,52,0.3), 0 4px 12px rgba(52,52,52,0.2);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      text-align: center;
-      font-family: "EB Garamond", Georgia, serif;
-    }
-
-    .cta-button:hover {
-      background: #1a1a1a;
-      transform: translateY(-2px);
-      box-shadow: 0 16px 40px rgba(52,52,52,0.4), 0 6px 16px rgba(52,52,52,0.3);
-    }
-
-    .cta-button:active {
-      transform: translateY(0);
-    }
-
-    @keyframes slideDown {
-      0% { transform: translate(-50%, -100%); opacity: 0; }
-      100% { transform: translate(-50%, 0); opacity: 1; }
-    }
-
-    @keyframes cardFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    @keyframes amountPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    @media screen and (max-width: 768px) {
-      .card {
-        padding: 28px 24px;
-        animation: none;
-      }
-      .reward-amount {
-        font-size: 48px;
-      }
-      .brand-name {
-        font-size: 26px;
-        letter-spacing: 4px;
-      }
-      .instructions {
-        padding: 20px;
-        margin: 24px 0 20px;
-      }
-      .main-container {
-        padding: 10px;
-      }
-      .instruction-step {
-        padding: 8px 0;
-        font-size: 13px;
-      }
-      .cta-button {
-        margin: 20px 0 0;
-        padding: 15px 24px;
-      }
-    }
-
-    @media screen and (max-width: 480px) {
-      .reward-amount {
-        font-size: 44px;
-        margin: 16px 0 8px;
-      }
-      .reward-label {
-        font-size: 11px;
-        letter-spacing: 2px;
-      }
-      .brand-name {
-        font-size: 22px;
-        letter-spacing: 3px;
-      }
-      .cta-button {
-        padding: 15px 20px;
-        font-size: 12px;
-      }
-      .card {
-        padding: 24px 20px;
-      }
-      .instructions {
-        padding: 18px;
-        margin: 20px 0 18px;
-      }
-    }
-  </style>
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:rgba(20,20,20,0.95);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:500;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  z-index:100;
+  opacity:0;
+  transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+  white-space:nowrap;
+  max-width:90vw;
+  border:1px solid rgba(255,215,0,0.3);
+}
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+}
+</style>
 </head>
 <body>
-  <div class="notification-banner">
-    <span class="notification-icon">✨</span>
-    <div class="notification-text">
-      <span class="notification-name">Morgan B.</span> claimed $100!
-    </div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="topbar-brand">Wingstop</span>
+  <span class="topbar-survey">Rewards</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Gift card visual (CSS-based for reliability) -->
+  <div class="gift-card-img" style="
+    background: linear-gradient(145deg, #006938 0%, #004d2a 100%);
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  ">
+    <div style="position:absolute;top:8px;left:0;right:0;font-size:11px;font-weight:700;letter-spacing:1px;opacity:0.9;">WINGSTOP</div>
+    <div style="font-size:42px;font-weight:900;line-height:1;margin-top:6px;text-shadow:0 2px 6px rgba(0,0,0,0.3);">$500</div>
+    <div style="font-size:13px;font-weight:500;margin-top:4px;opacity:0.95;">eGift Card</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#c41e3a,#ffd700,#006938);"></div>
   </div>
 
-  <div class="main-container">
-    <div class="card">
-      <div class="card-header">
-        <h1 class="brand-name">Dairy Queen</h1>
-      </div>
+  <h1 class="hero-title">Get a <span>$500</span> Wingstop Gift Card!</h1>
+  <p class="hero-sub">You've been selected for our exclusive rewards program. Complete the steps below to unlock your gift card.</p>
+  
+  <a href="https://giftclick.org/?offer_id=1541&aff_id=145283" class="start-btn" target="_blank" rel="noopener">
+    🎁 Claim Now →
+  </a>
+</div>
 
-      <div style="text-align: center;">
-        <div class="reward-amount">$100</div>
-        <div class="reward-label">EXCLUSIVE OFFER</div>
-      </div>
-
-      <div class="instructions">
-        <div class="instruction-step">
-          <span class="step-number">1</span>
-          <span class="step-text">Click The Button Below</span>
-        </div>
-        <div class="instruction-step">
-          <span class="step-number">2</span>
-          <span class="step-text">Enter Your Basic Info</span>
-        </div>
-        <div class="instruction-step">
-          <span class="step-number">3</span>
-          <span class="step-text">Complete Required Offers</span>
-        </div>
-        <div class="instruction-step">
-          <span class="step-number">4</span>
-          <span class="step-text">Claim Your Reward</span>
-        </div>
-      </div>
-
-      <a href="https://linkthem.net/?offer_id=4408&aff_id=145283" target="_blank" rel="noopener noreferrer" class="cta-button">
-        CLAIM YOUR REWARD →
-      </a>
+<!-- HOW IT WORKS -->
+<div class="steps-section">
+  <h2 class="section-title">How It Works</h2>
+  
+  <div class="step-card">
+    <div class="step-icon">👆</div>
+    <div>
+      <div class="step-title">Click "Claim Now"</div>
+      <div class="step-desc">Tap the button to get started.</div>
     </div>
   </div>
+  
+  <div class="step-card">
+    <div class="step-icon">📧</div>
+    <div>
+      <div class="step-title">Enter Your Email &amp; Basic Info</div>
+      <div class="step-desc">Tell us where to send your gift card.</div>
+    </div>
+  </div>
+  
+  <div class="step-card">
+    <div class="step-icon">✅</div>
+    <div>
+      <div class="step-title">Complete 3–5 Simple Deals</div>
+      <div class="step-desc">Quick and easy to complete.</div>
+    </div>
+  </div>
+  
+  <div class="step-card">
+    <div class="step-icon">🎁</div>
+    <div>
+      <div class="step-title">Enjoy Your $500 Gift Card!</div>
+      <div class="step-desc">Delivered to your email once verified.</div>
+    </div>
+  </div>
+</div>
 
-  <script>
-    // Simple rotating notification
-    const names = ["Morgan B.", "Jessica L.", "Sarah K.", "Emily R.", "Olivia M.", "Ava T.", "Mia S."];
-    const banner = document.querySelector(".notification-banner");
-    const nameEl = document.querySelector(".notification-name");
+<!-- COMMUNITY FEEDBACK -->
+<div class="community-section">
+  <div class="community-header">
+    <div class="community-title">Community Feedback</div>
+    <div class="comment-count" id="commentCount">4,218 comments</div>
+  </div>
+  
+  <div class="comments-scroll" id="commentsScroll">
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Jessica M.</div>
+          <div class="comment-text">Got my $500 gift card and ordered a big family pack of wings + fries. So good! 🔥</div>
+          <div class="comment-meta"><span class="meta-like">❤️ 87</span><span>2h ago</span><span class="meta-thumb">👍</span></div>
+        </div>
+      </div>
+    </div>
 
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % names.length;
-      nameEl.textContent = names[i];
-      banner.style.animation = "none";
-      banner.offsetHeight; // trigger reflow
-      banner.style.animation = "slideDown 0.5s ease";
-    }, 4500);
-  </script>
+    <div class="comment team-reply">
+      <div class="team-avatar">W</div>
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Wingstop Team</div>
+          <div class="comment-text">We love hearing that! Enjoy those wings 🍗</div>
+          <div class="comment-meta"><span class="meta-like">❤️ 31</span><span>2h ago</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">David R.</div>
+          <div class="comment-text">Completed 4 deals in about 20 minutes. Card arrived in my inbox the next day. 100% legit!</div>
+          <div class="comment-meta"><span class="meta-like">❤️ 62</span><span>4h ago</span><span class="meta-thumb">👍</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Amber L.</div>
+          <div class="comment-text">Used the gift card on garlic parmesan and lemon pepper wings. Best decision ever! 🍋</div>
+          <div class="comment-meta"><span class="meta-like">❤️ 54</span><span>6h ago</span><span class="meta-thumb">👍</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Marcus T.</div>
+          <div class="comment-text">Smooth process from start to finish. Did the deals, got my card. Simple as that.</div>
+          <div class="comment-meta"><span class="meta-like">❤️ 41</span><span>9h ago</span><span class="meta-thumb">👍</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/women/33.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Sophie K.</div>
+          <div class="comment-text">Stocked up on boneless wings and fries for game night — the $500 went a long way. So grateful for this offer 🙌</div>
+          <div class="comment-meta"><span class="meta-like">❤️ 99</span><span>14h ago</span><span class="meta-thumb">👍</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+  
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does this work?</div>
+    <div class="faq-a">Click "Claim Now", enter your details, then complete 3–5 simple deals from our partners to qualify for your $500 Wingstop gift card.</div>
+  </div>
+  
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How long do the deals take?</div>
+    <div class="faq-a">You choose from available deal options at your own pace.</div>
+  </div>
+  
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What are deals?</div>
+    <div class="faq-a">Deals include trials, app downloads, and simple tasks from our marketing partners. You choose which ones work best for you.</div>
+  </div>
+  
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">When will I receive my reward?</div>
+    <div class="faq-a">Your gift card is delivered digitally within 24–48 hours after all required steps are completed and verified.</div>
+  </div>
+</div>
+
+<p class="footer-note">This is a promotional offer. Reward fulfillment subject to deal completion and verification.</p>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastMsg">Jessica from Chicago just claimed her gift card 🍗</span>
+</div>
+
+<script>
+const liveNames = [
+  {name:"Rachel G.",avatar:"https://randomuser.me/api/portraits/women/29.jpg",text:"Wings and fries for the whole crew. Thank you for this offer 🍗",ago:"just now"},
+  {name:"Tyler B.",avatar:"https://randomuser.me/api/portraits/men/73.jpg",text:"Legit! Works exactly as described. Highly recommend!",ago:"just now"},
+  {name:"Priya N.",avatar:"https://randomuser.me/api/portraits/women/82.jpg",text:"Got mine within 30 hours. Already ordered!",ago:"just now"},
+  {name:"Chris M.",avatar:"https://randomuser.me/api/portraits/men/52.jpg",text:"Did the deals during lunch break. Card came next morning.",ago:"just now"},
+  {name:"Olivia S.",avatar:"https://randomuser.me/api/portraits/women/17.jpg",text:"Perfect for the holidays — stocked up on wings!",ago:"just now"},
+];
+
+const toastMessages = [
+  "Jessica from Chicago just claimed her gift card 🍗",
+  "Jake from Dallas just completed the process",
+  "Ashley from Houston just received $500",
+  "Tom from New York just claimed his gift card",
+  "Samantha from LA just completed the steps",
+  "Daniel from Miami just got rewarded 🎁",
+  "Emily from Phoenix just claimed her gift card",
+];
+
+let commentIndex = 0;
+let count = 4218;
+
+function addComment() {
+  const c = liveNames[commentIndex % liveNames.length];
+  commentIndex++;
+  count++;
+  document.getElementById('commentCount').textContent = count.toLocaleString() + ' comments';
+  const scroll = document.getElementById('commentsScroll');
+  const likes = Math.floor(Math.random()*40)+10;
+  const div = document.createElement('div');
+  div.className = 'comment';
+  div.innerHTML = `
+    <img class="avatar" src="${c.avatar}" alt="">
+    <div>
+      <div class="comment-body">
+        <div class="comment-name">${c.name}</div>
+        <div class="comment-text">${c.text}</div>
+        <div class="comment-meta"><span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\\D/g,''))+1)">❤️ ${likes}</span><span>${c.ago}</span><span class="meta-thumb">👍</span></div>
+      </div>
+    </div>
+  `;
+  scroll.insertBefore(div, scroll.firstChild);
+  setTimeout(addComment, 12000 + Math.random()*14000);
+}
+setTimeout(addComment, 12000 + Math.random()*14000);
+
+let toastIdx = 0;
+const toastEl = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+function showToast() {
+  toastMsg.textContent = toastMessages[toastIdx % toastMessages.length];
+  toastIdx++;
+  toastEl.classList.add('show');
+  setTimeout(() => { toastEl.classList.remove('show'); }, 3500);
+  setTimeout(showToast, 10000 + Math.random()*10000 + 3500);
+}
+setTimeout(showToast, 5000);
+</script>
+
 </body>
 </html>
